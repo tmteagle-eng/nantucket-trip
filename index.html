@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acadia National Park — Weekend Itinerary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2332;
+    --sea: #2c5f7c;
+    --pine: #3a5a40;
+    --sand: #f5f0e8;
+    --fog: #e8e2d8;
+    --coral: #c4553d;
+    --gold: #c9a84c;
+    --white: #fefcf7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(165deg, #1a2332 0%, #2c5f7c 40%, #4a8da8 70%, #89b4c4 100%);
+    color: var(--white);
+    padding: 60px 24px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(137,180,196,0.2) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-content {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 17px;
+    opacity: 0.85;
+    font-weight: 300;
+    max-width: 480px;
+  }
+  .hero-dates {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-date {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* LOGISTICS */
+  .logistics-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin-bottom: 36px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .logistics-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: var(--sea);
+  }
+  .logistics-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .logistics-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .logistics-icon.flight { background: #e8f0f5; }
+  .logistics-icon.car { background: #eef3e8; }
+  .logistics-icon.ticket { background: #f5ede8; }
+  .logistics-text { font-size: 15px; }
+  .logistics-text strong { font-weight: 600; }
+  .logistics-text .subtle { color: #666; font-size: 13px; }
+
+  /* DAY BLOCKS */
+  .day {
+    margin-bottom: 44px;
+    position: relative;
+  }
+  .day::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 52px;
+    bottom: -24px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--fog), transparent);
+  }
+  .day:last-of-type::before { display: none; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .day-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .day-number.sat { background: var(--sea); }
+  .day-number.sun { background: var(--pine); }
+  .day-number.mon { background: var(--coral); }
+  .day-number.tue { background: var(--gold); }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .day-date {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    font-weight: 600;
+  }
+
+  /* ACTIVITY CARDS */
+  .activity {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-left: 50px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+    transition: box-shadow 0.2s;
+  }
+  .activity:hover {
+    box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+  }
+  .activity-time {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .activity-time.morning { color: var(--gold); }
+  .activity-time.afternoon { color: var(--sea); }
+  .activity-time.evening { color: var(--coral); }
+  .activity-time.allday { color: var(--pine); }
+
+  .activity h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .activity p {
+    font-size: 14.5px;
+    color: #444;
+    line-height: 1.6;
+  }
+  .activity .tip {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #f9f6f0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #666;
+    border-left: 3px solid var(--gold);
+  }
+
+  /* BOOKING CHECKLIST */
+  .checklist {
+    background: linear-gradient(135deg, #1a2332, #2c5f7c);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin-top: 40px;
+  }
+  .checklist h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .checklist-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checklist-item strong { font-weight: 600; }
+  .checklist-item .link {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* DINING */
+  .dining {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin-top: 20px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .dining h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--coral);
+    margin-bottom: 16px;
+  }
+  .dining-spot {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--fog);
+  }
+  .dining-spot:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .dining-spot h4 {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+  .dining-spot .type {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #999;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .dining-spot p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.55;
+  }
+
+  .hotels {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 24px;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 32px; }
+    .hero-dates { flex-direction: column; }
+    .activity { margin-left: 44px; padding: 16px 18px; }
+    .day-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Travel Itinerary</div>
+    <h1>Nantucket <em>&</em> Acadia</h1>
+    <p class="hero-sub">A wedding week on the island, then a post-wedding escape along Maine's dramatic coastline — Bar Harbor, Cadillac Mountain, lobster, and ocean trails.</p>
+    <div class="hero-dates">
+      <div class="hero-date">📅 June 24 – July 1, 2026</div>
+      <div class="hero-date">📍 Nantucket, MA → Bar Harbor, ME</div>
+      <div class="hero-date">🚲 🐚 ⛰️ 🦞</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- AT A GLANCE -->
+  <div style="background: var(--white); border-radius: 14px; padding: 28px 24px; margin-bottom: 40px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.04);">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 20px; text-align: center;">At a Glance</h2>
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+      <tr style="border-bottom: 1px solid var(--fog);">
+        <td style="padding: 10px 8px; font-weight: 700; color: #5b7ea1; width: 36px; vertical-align: top;">Wed</td>
+        <td style="padding: 10px 8px; color: #888; width: 58px; vertical-align: top;">Jun 24</td>
+        <td style="padding: 10px 8px;">✈️ Fly LAX → Boston → Nantucket. Check in at <strong>Faraway</strong>.</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--fog);">
+        <td style="padding: 10px 8px; font-weight: 700; color: #5b7ea1;">Thu</td>
+        <td style="padding: 10px 8px; color: #888;">Jun 25</td>
+        <td style="padding: 10px 8px;">🚲 Bike to 'Sconset & Bluff Walk. Whaling Museum. <strong>Welcome reception</strong>.</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--fog);">
+        <td style="padding: 10px 8px; font-weight: 700; color: #5b7ea1;">Fri</td>
+        <td style="padding: 10px 8px; color: #888;">Jun 26</td>
+        <td style="padding: 10px 8px;">🥂 Morning on the beach. <strong>Wedding day</strong>.</td>
+      </tr>
+      <tr style="border-bottom: 2px solid var(--sea);">
+        <td style="padding: 10px 8px; font-weight: 700; color: #5b7ea1;">Sat</td>
+        <td style="padding: 10px 8px; color: #888;">Jun 27</td>
+        <td style="padding: 10px 8px;">⛴️ Steamship Authority ferry to Hyannis. 🚗 Drive up the coast to Bar Harbor. Check in at <strong>The Bayview</strong>.</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--fog);">
+        <td style="padding: 10px 8px; font-weight: 700; color: var(--pine);">Sun</td>
+        <td style="padding: 10px 8px; color: #888;">Jun 28</td>
+        <td style="padding: 10px 8px;">🌅 Cadillac Mountain sunrise. Jordan Pond popovers. Park Loop Road. Bass Harbor Lighthouse sunset.</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--fog);">
+        <td style="padding: 10px 8px; font-weight: 700; color: var(--pine);">Mon</td>
+        <td style="padding: 10px 8px; color: #888;">Jun 29</td>
+        <td style="padding: 10px 8px;">🥾 Hike the Bubbles. Bike the carriage roads. Explore Northeast Harbor.</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--fog);">
+        <td style="padding: 10px 8px; font-weight: 700; color: var(--pine);">Tue</td>
+        <td style="padding: 10px 8px; color: #888;">Jun 30</td>
+        <td style="padding: 10px 8px;">🌊 Schoodic Peninsula or a quiet hike. Last afternoon & farewell dinner.</td>
+      </tr>
+      <tr>
+        <td style="padding: 10px 8px; font-weight: 700; color: var(--pine);">Wed</td>
+        <td style="padding: 10px 8px; color: #888;">Jul 1</td>
+        <td style="padding: 10px 8px;">🚗 Early drive to Boston Logan. ✈️ Fly United home to LAX. Arrive 5:15 PM.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PART 1: NANTUCKET                          -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div class="section-divider" style="text-align: center; margin-bottom: 32px;">
+    <div style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #999; font-weight: 600; margin-bottom: 8px;">Part One</div>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 30px; color: var(--sea); margin-bottom: 6px;">Nantucket Island</h2>
+    <p style="font-size: 15px; color: #888; font-weight: 300;">Wedding week on the Grey Lady</p>
+    <div style="width: 40px; height: 2px; background: var(--sea); margin: 16px auto 0;"></div>
+  </div>
+
+  <!-- NANTUCKET LOGISTICS -->
+  <div class="logistics-card">
+    <h2>Getting to Nantucket</h2>
+    <div class="logistics-row">
+      <div class="logistics-icon flight">✈️</div>
+      <div class="logistics-text">
+        <strong>United + Cape Air: LAX → BOS → ACK</strong><br>
+        <span class="subtle">UA 1783 departs LAX 8:35 AM, arrives BOS 5:20 PM. Connect to 9K 5351 BOS→ACK 6:12 PM, arrive Nantucket 6:57 PM. 1K upgrade requested on LAX→BOS.</span>
+      </div>
+    </div>
+    <div class="logistics-row">
+      <div class="logistics-icon car">🚲</div>
+      <div class="logistics-text">
+        <strong>No car needed — bikes, walking & the Wave shuttle</strong><br>
+        <span class="subtle">Rent bikes downtown (Nantucket Bike Shop, Cook's Cycle, Young's). The Wave bus runs routes to 'Sconset, Madaket, and Surfside. Walking covers most of downtown.</span>
+      </div>
+    </div>
+    <div class="logistics-row">
+      <div class="logistics-icon ticket">🏖️</div>
+      <div class="logistics-text">
+        <strong>Hotel: Faraway Nantucket — 3 nights (June 24–27)</strong><br>
+        <span class="subtle">Eaves King room, 2 guests. Confirmation #589119314. Check-in 4 PM. No parking at hotel (no car needed). Sister Ship Restaurant on-site — reserve a table. $2,275 deposit paid.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NANTUCKET DAY 1: WEDNESDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number sat" style="background: #5b7ea1;">1</div>
+      <div>
+        <div class="day-date">Wednesday, June 24</div>
+        <div class="day-title">Arrive & Explore the Island</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Afternoon</div>
+      <h3>Settle In & Stroll Downtown</h3>
+      <p>Check in and walk the cobblestone streets of Nantucket town. The historic district is compact and charming — Main Street, Centre Street, and the wharves are all within a few blocks. Browse the boutiques, pop into an art gallery, and get your bearings.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Late Afternoon</div>
+      <h3>Walk to Brant Point Lighthouse</h3>
+      <p>A 15-minute waterfront walk from downtown to Nantucket's most accessible lighthouse. Built in 1746, it's the perfect spot to watch boats come in and catch an early evening golden hour. Bring your phone — this is one of the island's most iconic photo spots.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time evening">Evening</div>
+      <h3>Dinner on the Wharf</h3>
+      <p>Start the trip right with seafood at <strong>Cru</strong> on Straight Wharf — oysters, lobster rolls, and harbor views right among the docked boats. Casual elegance with a nautical vibe. Or try <strong>Slip14</strong> on Old South Wharf for a more intimate setting. Make a reservation — both fill up in late June.</p>
+    </div>
+  </div>
+
+  <!-- NANTUCKET DAY 2: THURSDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number sat" style="background: #5b7ea1;">2</div>
+      <div>
+        <div class="day-date">Thursday, June 25</div>
+        <div class="day-title">Bike to 'Sconset & the Bluff Walk</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Morning</div>
+      <h3>Bike to Siasconset ('Sconset)</h3>
+      <p>Rent bikes and ride out to the enchanting village of 'Sconset on the eastern tip of the island (~7–8 miles). Take the <strong>Polpis Road path</strong> at least one direction — it's the island's most scenic ride with rolling hills and gorgeous views. Once there, lock up your bikes and wander the narrow lanes lined with rose-covered cottages. In late June, everything is in peak bloom — it feels like a storybook.</p>
+      <div class="tip">💡 E-bikes are available if you want an easier ride. The Milestone Road path is flatter and more direct if you prefer a quicker route one way.</div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Late Morning</div>
+      <h3>The Sconset Bluff Walk</h3>
+      <p>This public footpath starts at Front Street and follows the bluff — you literally walk through locals' backyards with shingled homes on one side and sweeping Atlantic views on the other. It's about a mile and ends near Sankaty Head Lighthouse. Bring a camera.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Lunch</div>
+      <h3>Eat in 'Sconset</h3>
+      <p><strong>Claudette's</strong> is the go-to for quick, delicious sandwiches — they move fast. For a more memorable (and pricier) meal, <strong>The Chanticleer</strong> has beautiful garden seating and inventive French-inspired cuisine. Worth it for a special lunch.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Afternoon</div>
+      <h3>Beach or Whaling Museum</h3>
+      <p>Back in town, choose your own adventure: hit <strong>Jetties Beach</strong> (closest to downtown, calm waters, lifeguards, food service) for some sun, or visit the <strong>Whaling Museum</strong> for a deep dive into Nantucket's extraordinary maritime history — 9 galleries of artifacts, artwork, and stories. Plan 1–2 hours.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time evening">Evening</div>
+      <h3>Welcome Reception</h3>
+      <p>Freshen up and head to the wedding welcome reception. Enjoy the evening!</p>
+    </div>
+  </div>
+
+  <!-- NANTUCKET DAY 3: FRIDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number sat" style="background: #5b7ea1;">3</div>
+      <div>
+        <div class="day-date">Friday, June 26</div>
+        <div class="day-title">Wedding Day</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Morning</div>
+      <h3>Morning Buns & a Beach Walk</h3>
+      <p>Grab the famous morning buns from <strong>Wicked Island Bakery</strong> — get there early, they sell out. Warm out of the oven, they're buttery, flaky perfection. Or try <strong>Lemon Press</strong> for a creative, sit-down breakfast. Take a relaxed walk to <strong>Steps Beach</strong> for some quiet time before the wedding festivities begin.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time allday">Afternoon & Evening</div>
+      <h3>The Wedding 🥂</h3>
+      <p>Celebrate! Enjoy every moment.</p>
+    </div>
+  </div>
+
+  <!-- NANTUCKET DAY 4: SATURDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number sat" style="background: #5b7ea1;">4</div>
+      <div>
+        <div class="day-date">Saturday, June 27</div>
+        <div class="day-title">Farewell Nantucket → Bar Harbor</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Morning</div>
+      <h3>Last Morning on the Island</h3>
+      <p>Grab one last breakfast — morning buns from <strong>Wicked Island Bakery</strong> or a sit-down at <strong>Lemon Press</strong>. Take a final stroll through downtown or walk to Brant Point Lighthouse one more time. Check out of the Faraway.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Midday</div>
+      <h3>Ferry to Hyannis & Drive to Bar Harbor</h3>
+      <p>Take the <strong>Steamship Authority high-speed ferry</strong> (~11:00 AM departure, arriving noon) from Nantucket directly to the Steamship Terminal in Hyannis. Your <strong>Avis rental</strong> is right there at the terminal — pick up the Genesis G70 and hit the road north. The drive to Bar Harbor is about 5.5 hours — mostly highway up I-95 through Maine.</p>
+      <div class="tip">💡 Stop in Portland for lunch — it's right on the way and has incredible food. The Old Port district is worth a 90-minute detour. Try Eventide Oyster Co. or Duckfat for fried food perfection.</div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time evening">Evening</div>
+      <h3>First Night in Bar Harbor</h3>
+      <p>Stroll Main Street and the Shore Path — a flat, scenic waterfront walk with views of Frenchman Bay and the Porcupine Islands. Welcome to Maine with a lobster dinner at <strong>Geddy's</strong> right on the pier or an upscale meal at <strong>Galyn's</strong>. Book a reservation — both fill up in late June.</p>
+    </div>
+  </div>
+
+  <!-- NANTUCKET DINING -->
+  <div class="dining" style="margin-bottom: 36px;">
+    <h2 style="color: #5b7ea1;">🐚 Where to Eat on Nantucket</h2>
+    <div class="dining-spot">
+      <div class="type">On-Site at the Faraway · Vogue Featured</div>
+      <h4>Sister Ship Restaurant</h4>
+      <p>Right at your hotel. Featured in Vogue and awarded Best Restaurant by Boston Magazine. Reserve a table — this should be one of your Nantucket dinners.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Waterfront Seafood</div>
+      <h4>Cru</h4>
+      <p>End of Straight Wharf with harbor views. Oysters, lobster rolls, and cocktails among the docked boats. Casual elegance. Reserve ahead.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">French Garden Dining</div>
+      <h4>The Chanticleer</h4>
+      <p>In 'Sconset with beautiful outdoor garden seating. Inventive cuisine in a storybook setting. A splurge-worthy lunch or dinner.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Casual Tacos & Sunset</div>
+      <h4>Millie's at Madaket</h4>
+      <p>Laid-back spot on the western tip. Tacos, quesadillas, guacamole, and margaritas with sunset views. Put your name in and wait on the beach.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Quick Sandwiches in 'Sconset</div>
+      <h4>Claudette's</h4>
+      <p>Fast, delicious sandwiches with porch seating. The go-to lunch stop when biking to 'Sconset.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Picnic Sandwiches</div>
+      <h4>Something Natural</h4>
+      <p>Famous for oversized sandwiches on homemade bread. Casual outdoor setting. Perfect for packing a beach picnic.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Brewery & Food Trucks</div>
+      <h4>Cisco Brewers</h4>
+      <p>Nantucket's original brewery. Great beers on tap, rotating food trucks, live music, and a free shuttle from downtown.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Breakfast</div>
+      <h4>Wicked Island Bakery / Lemon Press</h4>
+      <p>Wicked Island's morning buns are legendary — go early, they sell out. Lemon Press is creative and cute for a sit-down breakfast.</p>
+    </div>
+    <div class="dining-spot" style="border-bottom: none;">
+      <div class="type">Fine Dining</div>
+      <h4>Dune / Ventuno</h4>
+      <p>Dune offers a sophisticated, ever-changing menu across three dining areas. Ventuno serves Italian with a refined Nantucket twist. Both are great for a special evening out.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PART 2: ACADIA                             -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div class="section-divider" style="text-align: center; margin-bottom: 32px;">
+    <div style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #999; font-weight: 600; margin-bottom: 8px;">Part Two</div>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 30px; color: var(--pine); margin-bottom: 6px;">Acadia National Park</h2>
+    <p style="font-size: 15px; color: #888; font-weight: 300;">Post-wedding escape to the Maine coast</p>
+    <div style="width: 40px; height: 2px; background: var(--pine); margin: 16px auto 0;"></div>
+  </div>
+
+  <!-- ACADIA LOGISTICS -->
+  <div class="logistics-card">
+    <h2>Getting There & Back</h2>
+    <div class="logistics-row">
+      <div class="logistics-icon flight">⛴️</div>
+      <div class="logistics-text">
+        <strong>Steamship Authority Ferry + Drive: Nantucket → Hyannis → Bar Harbor</strong><br>
+        <span class="subtle">High-speed ferry ~1 hr (~$47/person, book at steamshipauthority.com). Arrives directly at Steamship Terminal where Avis car is waiting. Then 5.5 hr drive up the Maine coast. Stop in Portland for lunch.</span>
+      </div>
+    </div>
+    <div class="logistics-row">
+      <div class="logistics-icon car">🚗</div>
+      <div class="logistics-text">
+        <strong>Avis rental: Genesis G70 — Hyannis → Boston Logan</strong><br>
+        <span class="subtle">Pickup: Hyannis Steamship Terminal (65 S St), June 27 at noon. Drop-off: Boston Logan Airport, July 1 at 10:00 AM. Confirmation #11834045US6. $456 total.</span>
+      </div>
+    </div>
+    <div class="logistics-row">
+      <div class="logistics-icon ticket">🎟️</div>
+      <div class="logistics-text">
+        <strong>Park entrance: $35/vehicle (7-day pass)</strong><br>
+        <span class="subtle">Buy at recreation.gov. Cadillac Summit Road requires a separate $6 vehicle reservation — book ASAP at recreation.gov.</span>
+      </div>
+    </div>
+    <div class="logistics-row">
+      <div class="logistics-icon flight">✈️</div>
+      <div class="logistics-text">
+        <strong>Drive Bar Harbor → Boston Logan, July 1 (~4.5 hrs)</strong><br>
+        <span class="subtle">Leave by 6:30 AM, drop car at Avis Logan by 10:00 AM. United BOS→DEN (UA 414, 12:22 PM) → LAX (UA 1195, 3:43 PM). Arrive LAX 5:15 PM.</span>
+      </div>
+    </div>
+    <div class="logistics-row">
+      <div class="logistics-icon ticket">🏨</div>
+      <div class="logistics-text">
+        <strong>Hotel: The Bayview — 4 nights (June 27–July 1)</strong><br>
+        <span class="subtle">Lobby Level King, No Stairs. Confirmation #1062499823. 111 Eden St, Bar Harbor. Oceanfront balcony, pool, wine bar, complimentary breakfast, free shuttle. $3,161 total.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5: SUNDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number sun">5</div>
+      <div>
+        <div class="day-date">Sunday, June 28</div>
+        <div class="day-title">The Crown Jewels of Acadia</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Early Morning</div>
+      <h3>Sunrise at Cadillac Mountain</h3>
+      <p>The signature Acadia experience. At 1,530 feet, Cadillac Mountain is the highest point on the North Atlantic seaboard. In late June, sunrise is around 4:50 AM — it's early, but watching the sun come up over Frenchman Bay with a 360-degree panorama is unforgettable. Drive the 3-mile Summit Road to the top.</p>
+      <div class="tip">⚠️ You MUST book a sunrise vehicle reservation on recreation.gov ($6). These sell out fast — 30% are released 90 days ahead, 70% are released 2 days ahead at 10 AM ET. Have your account ready.</div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Mid-Morning</div>
+      <h3>Jordan Pond House — Popovers & Tea</h3>
+      <p>After sunrise, head to the legendary Jordan Pond House for their famous popovers with strawberry jam and butter, served with a view of Jordan Pond and the Bubbles. This is an Acadia tradition dating back over 100 years. Make a reservation — this place fills up.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Afternoon</div>
+      <h3>Park Loop Road & Ocean Path</h3>
+      <p>Drive the 27-mile Park Loop Road, Acadia's signature scenic drive connecting mountains, lakes, and coastline. Stop at Sand Beach for a walk on one of Maine's rare sandy beaches, then continue to Thunder Hole where ocean waves crash into a natural rock inlet with a dramatic boom. Walk the Ocean Path — a relatively flat 2-mile coastal trail between Sand Beach and Otter Point with jaw-dropping views of the rocky shoreline.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time evening">Evening</div>
+      <h3>Sunset at Bass Harbor Head Lighthouse</h3>
+      <p>Drive to the quiet side of the island (~30 min from Bar Harbor) to see Maine's most photographed lighthouse perched on a rocky cliff. The southwest-facing view makes it perfect for sunset. Grab dinner at Thurston's Lobster Pound nearby — a working dock where lobsters come off the boat and straight into the pot.</p>
+    </div>
+  </div>
+
+  <!-- DAY 6: MONDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number mon">6</div>
+      <div>
+        <div class="day-date">Monday, June 29</div>
+        <div class="day-title">Trails, Carriage Roads & the Quiet Side</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Morning</div>
+      <h3>Hike: Jordan Pond Path or the Bubbles</h3>
+      <p>Start early to beat the crowds and the heat. The <strong>Jordan Pond Path</strong> is a flat, 3.3-mile loop circling the crystal-clear pond — easy and gorgeous. For something more adventurous, hike the <strong>North & South Bubbles</strong> (1.5 miles round trip) for sweeping views and the famous Bubble Rock — a glacial erratic balanced on the edge of a cliff. Start early — parking fills by mid-morning.</p>
+      <div class="tip">💡 If you want a real thrill, the Beehive Trail has iron rungs and ladders up a cliff face (0.8 miles). Not for the faint of heart, but the views are incredible. Pair it with time at Sand Beach afterward to cool off.</div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Early Afternoon</div>
+      <h3>Bike the Carriage Roads</h3>
+      <p>Acadia has 45 miles of crushed-stone carriage roads originally built by John D. Rockefeller Jr. — closed to motor vehicles and perfect for biking. Rent bikes in Bar Harbor and ride the loop around Eagle Lake (roughly 6 miles, mostly flat with one hill). Beautiful stone bridges, forest canopy, and lake views. E-bikes are available if you want an easier ride.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Late Afternoon</div>
+      <h3>Explore Northeast Harbor</h3>
+      <p>Drive to this charming village on the quiet side of the island. Wander the Asticou Azalea Garden — a tranquil Japanese-style garden that should be in stunning bloom in late June. Browse the boutiques and galleries along Main Street. Grab coffee at The Salt Market.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time evening">Evening</div>
+      <h3>Dinner in Bar Harbor</h3>
+      <p>Try <strong>Thurston's Lobster Pound</strong> in Southwest Harbor on your way back — a working dock where lobsters come off the boat and straight into the pot. Or stay in town for <strong>Side Street Café</strong> and their legendary lobster nachos.</p>
+    </div>
+  </div>
+
+  <!-- DAY 7: TUESDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number" style="background: var(--coral);">7</div>
+      <div>
+        <div class="day-date">Tuesday, June 30</div>
+        <div class="day-title">Last Full Day — Slow Down & Savor</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Morning</div>
+      <h3>Schoodic Peninsula or a Quiet Hike</h3>
+      <p>If you want one more adventure, drive to the <strong>Schoodic Peninsula</strong> (~1 hr 15 min from Bar Harbor, or take the Bar Harbor Ferry). It's the only part of Acadia on the mainland — far fewer crowds, dramatic rocky coastline, and crashing surf. Or take it easy with a morning hike on <strong>Gorham Mountain Trail</strong> (1.8 miles round trip) for ocean views without the crowds of Cadillac.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Afternoon</div>
+      <h3>Relax & Explore</h3>
+      <p>Your last afternoon in Maine. Revisit a favorite spot, spend time at Sand Beach, browse the shops on Cottage Street, or simply enjoy your hotel. Pack up for tomorrow's early departure.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time evening">Evening</div>
+      <h3>Farewell Dinner</h3>
+      <p>Last night in Maine — make it count. Try the <strong>Reading Room Restaurant</strong> at the Bar Harbor Inn for a fine-dining experience with views of Frenchman Bay. Take a final stroll along the Shore Path as the sun sets.</p>
+    </div>
+  </div>
+
+  <!-- DAY 8: WEDNESDAY -->
+  <div class="day">
+    <div class="day-header">
+      <div class="day-number tue">8</div>
+      <div>
+        <div class="day-date">Wednesday, July 1</div>
+        <div class="day-title">Drive to Boston & Fly Home</div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time morning">Early Morning</div>
+      <h3>Drive Bar Harbor → Boston Logan</h3>
+      <p>Leave Bar Harbor by <strong>6:30 AM</strong> for the 4.5-hour drive to Boston Logan Airport. Drop off the Avis Genesis G70 at the Logan rental return by 10:00 AM. Head to the terminal — if you have time, visit the <strong>Centurion Lounge</strong> (Terminal B) with your Amex Platinum before your flight.</p>
+    </div>
+
+    <div class="activity">
+      <div class="activity-time afternoon">Midday</div>
+      <h3>Fly Home to LA</h3>
+      <p><strong>UA 414</strong> BOS → DEN, 12:22 PM (4h 31m). Connect to <strong>UA 1195</strong> DEN → LAX, 3:43 PM (2h 32m). Arrive LAX at <strong>5:15 PM</strong>. Complimentary 1K Premier upgrade requested on both legs — fingers crossed for first class!</p>
+    </div>
+  </div>
+
+  <!-- DINING GUIDE -->
+  <div class="dining">
+    <h2>🦞 Where to Eat</h2>
+    <div class="dining-spot">
+      <div class="type">Waterfront Fine Dining</div>
+      <h4>Reading Room Restaurant</h4>
+      <p>Upscale spot at Bar Harbor Inn with Frenchman Bay views. Lobster bisque, butter-poached halibut, rack of lamb. Perfect for a special dinner.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Classic Lobster Pier</div>
+      <h4>Thurston's Lobster Pound</h4>
+      <p>On a working dock in Southwest Harbor. Lobster comes off the boat and into the pot. Covered picnic seating over the water. Quintessential Maine.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Iconic Bar Harbor</div>
+      <h4>Geddy's</h4>
+      <p>50+ year institution right on the pier. Pick your own lobster from the tank. Famous lobster bake, plus wood-fired pizza. Lively and family-friendly.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Creative Comfort Food</div>
+      <h4>Side Street Café</h4>
+      <p>Known for lobster nachos, lobster tacos, and lobster grilled cheese. Casual, artsy vibe. Perfect for a relaxed meal.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">No-Frills Lobster Shack</div>
+      <h4>The Travelin' Lobster</h4>
+      <p>Tiny roadside stand, family-run since the 1970s. Picnic tables, lobster boiled to order, honest prices. Locals' favorite. Bring cash, arrive early — they sell out.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Acadia Institution</div>
+      <h4>Jordan Pond House</h4>
+      <p>The only restaurant inside the park. Famous for popovers with strawberry jam and afternoon tea. Views of Jordan Pond and the Bubbles. Reservations essential.</p>
+    </div>
+    <div class="dining-spot">
+      <div class="type">Breakfast</div>
+      <h4>Jeannie's Great Maine Breakfast</h4>
+      <p>Opens before sunrise. Everything made from scratch — blueberry pancakes, eggs Benedict, camp skillets. Fuel up before a day of hiking.</p>
+    </div>
+  </div>
+
+  <!-- BOOKING CHECKLIST -->
+  <div class="checklist">
+    <h2>📋 Booking Summary</h2>
+
+    <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 10px; margin-top: 4px;">✅ Confirmed</div>
+    <div class="checklist-item">
+      <div class="check-box" style="background: rgba(74,180,120,0.3); border-color: rgba(74,180,120,0.6);">✓</div>
+      <div><strong>United flights — $2,300</strong> (2 adults)<br>June 24: UA 1783 LAX→BOS 8:35a–5:20p + 9K 5351 BOS→ACK 6:12p–6:57p<br>July 1: UA 414 BOS→DEN 12:22p–2:53p + UA 1195 DEN→LAX 3:43p–5:15p<br><em>Fare class Q, 1K upgrades requested. Paid with Amex Platinum (5x points).</em></div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box" style="background: rgba(74,180,120,0.3); border-color: rgba(74,180,120,0.6);">✓</div>
+      <div><strong>Avis rental car — $456</strong> (Genesis G70, unlimited miles)<br>Pickup: Hyannis Steamship Terminal (65 S St), Sat June 27 at 12:00 PM<br>Drop-off: Boston Logan Airport, Wed July 1 at 10:00 AM<br><em>Confirmation #11834045US6. EY corporate discount applied.</em></div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box" style="background: rgba(74,180,120,0.3); border-color: rgba(74,180,120,0.6);">✓</div>
+      <div><strong>Nantucket hotel — Faraway Nantucket</strong><br>Wed June 24 – Sat June 27 (3 nights)</div>
+    </div>
+
+    <div class="checklist-item">
+      <div class="check-box" style="background: rgba(74,180,120,0.3); border-color: rgba(74,180,120,0.6);">✓</div>
+      <div><strong>The Bayview Hotel — $3,161</strong> (4 nights)<br>Lobby Level King, No Stairs. June 27–July 1.<br><em>Confirmation #1062499823. Oceanfront balcony, pool, breakfast included. Paid on Amex ending 8009.</em></div>
+    </div>
+
+    <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 10px; margin-top: 20px;">🔲 Still Need to Book</div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Steamship Authority Ferry</strong> — Nantucket → Hyannis, Sat June 27 ~11:00 AM. ~$47/person. Book at <span class="link">steamshipauthority.com</span> or (800) 477-8600. Summer schedule not yet available — check back in May.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Cadillac Mountain sunrise reservation</strong> — $6/vehicle on <span class="link">recreation.gov</span>. 70% of spots released 2 days ahead at 10 AM ET.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Park entrance pass</strong> — $35/vehicle, 7-day pass on <span class="link">recreation.gov</span></div>
+    </div>
+
+    <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 10px; margin-top: 20px;">🔲 Reservations to Make</div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Nantucket dinner reservations</strong> — Cru, The Chanticleer, Millie's. Late June fills up fast.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Bike rentals (Nantucket)</strong> — Nantucket Bike Shop, Cook's Cycle, or Young's for the 'Sconset ride.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Jordan Pond House reservation</strong> — Book ahead for popovers & tea.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Bar Harbor dinner reservations</strong> — Galyn's, Reading Room, Geddy's, Thurston's all fill up in peak season.</div>
+    </div>
+
+    <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 10px; margin-top: 20px;">🎒 Packing</div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Layers</strong> — Expect 50s–70s°F. Mornings chilly, especially at 4:50 AM Cadillac sunrise.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Bug spray</strong> — Late June can still have biting flies, especially near streams in Acadia.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Comfortable hiking shoes</strong> — Acadia trails are rocky. You'll be on your feet a lot.</div>
+    </div>
+
+    <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 10px; margin-top: 20px;">💳 Payment Strategy</div>
+    <div class="checklist-item">
+      <div class="check-box" style="background: rgba(74,180,120,0.3); border-color: rgba(74,180,120,0.6);">✓</div>
+      <div><strong>Flights & car</strong> — Amex Platinum (5x points on flights booked direct, PQPs on United)</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>Hotel</strong> — Amex Platinum via Amex Travel (5x points on prepaid hotels)</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-box"></div>
+      <div><strong>All restaurants</strong> — Amex Gold (4x points on dining)</div>
+    </div>
+  </div>
+
+  <!-- HOTELS GUIDE -->
+  <div class="hotels" style="margin-top: 20px;">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--sea); margin-bottom: 6px;">🏨 Your Hotels</h2>
+    <p style="font-size: 14px; color: #777; margin-bottom: 20px;">Both confirmed and paid.</p>
+
+    <h3 style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #5b7ea1; font-weight: 700; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #5b7ea1;">Nantucket — June 24–27</h3>
+
+    <div class="dining-spot">
+      <div class="type">Confirmed ✅ · Eaves King · 3 Nights</div>
+      <h4>Faraway Nantucket</h4>
+      <p>Boutique hotel in downtown Nantucket. Check-in 4 PM with House Manager. No parking at hotel (no car needed). Home to Sister Ship Restaurant — featured in Vogue, awarded Best Restaurant by Boston Magazine. Make a reservation there.</p>
+      <p style="font-size: 13px; color: #999; margin-top: 4px;">📍 Nantucket, MA · Confirmation #589119314 · $2,275 paid</p>
+    </div>
+
+    <h3 style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--pine); font-weight: 700; margin-top: 28px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid var(--pine);">Bar Harbor — June 27–July 1</h3>
+
+    <div class="dining-spot" style="border-bottom: none;">
+      <div class="type">Confirmed ✅ · Lobby Level King, No Stairs · 4 Nights</div>
+      <h4>The Bayview Hotel</h4>
+      <p>26-room oceanfront boutique hotel on Frenchman Bay. Private balcony, heated pool, Rusticator Wine Bar, complimentary breakfast with house-made baked goods. Free shuttle to downtown Bar Harbor and Acadia National Park. Located between the park entrance and downtown (~1 mile to each).</p>
+      <p style="font-size: 13px; color: #999; margin-top: 4px;">📍 111 Eden St, Bar Harbor, ME · ☎️ (207) 288-5861 · Confirmation #1062499823 · $3,161 paid</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  PREPARED FOR TIM & ROCHELLE · JUNE 24 – JULY 1, 2026 · TOTAL TRIP: ~$8,312
+</div>
+
+</body>
+</html>
